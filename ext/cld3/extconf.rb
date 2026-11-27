@@ -16,6 +16,12 @@
 
 require "mkmf"
 
+if File.directory?("ext/src")
+  File.foreach("source_files.txt", chomp: true) do |path|
+    FileUtils.cp(File.join("ext/src", path), File.basename(path))
+  end
+end
+
 def ln_fallback(source, destination)
   FileUtils.ln(source, destination)
 rescue
